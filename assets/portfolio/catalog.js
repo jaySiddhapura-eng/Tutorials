@@ -48,21 +48,34 @@ const collections = [
     empty: "My AI learning notes will appear here as I publish them.",
     entries: [
       {
-        title: "A small evaluation for AI-generated answers",
-        description: "A repeatable way to compare two prompts using a handful of examples.",
-        tag: "Sample AI note · Evaluation",
+        title: "Exploring low-rank inference in GPT‑2",
+        description: "An experiment using singular value decomposition to explore whether smaller weight matrices can make GPT‑2 inference cheaper.",
+        tag: "AI experiment · Inference optimization",
+        date: "2026-12-29",
+        readLabel: "Read experiment",
+        url: `${github}/low-rank-inference-optimization#readme`,
+        linkLabel: "View the experiment on GitHub",
         body: [
           {
-            heading: "Build a small set of examples",
-            text: "Give the model a short reference document and write five questions about it. Include a straightforward lookup, a question that combines two facts, and a question the document cannot answer. Write the expected answers before running either prompt.",
+            heading: "The question",
+            text: "Can GPT‑2 run inference with fewer operations by replacing selected dense weights with two smaller matrices? I explored this on the 124M-parameter model using truncated singular value decomposition (SVD).",
           },
           {
-            heading: "Change one instruction",
-            text: "Compare a plain prompt with one that asks the model to cite a supporting passage and say when the reference is insufficient. Use the same model and reference document for both runs.",
+            heading: "How the approximation works",
+            text: "SVD orders a matrix’s singular values by size. Keeping only the leading values and their vectors gives two smaller factors that approximate the original weights. The experiment explores how the chosen rank changes as more of the squared singular values are retained.",
+            image: {
+              src: "assets/portfolio/low-rank-inference-explained.webp",
+              alt: "An 8 × 8 weight matrix with 64 weights compared with two rank-2 factors with 32 weights total.",
+              caption: "In this example, two smaller matrix multiplies approximate one dense multiply.",
+            },
           },
           {
-            heading: "Review the evidence",
-            text: "For each output, record whether the answer is correct and whether the cited passage supports it. For the unanswerable question, check whether the model acknowledges the lack of evidence. Save examples where the prompts behave differently so you can test those cases again later.",
+            heading: "What the experiment shows so far",
+            text: "The README reports rank 512 for the 90% retained-energy setting and lists a theoretical 2.9× speedup. Retaining 90% of the weight matrix energy measures the approximation of that matrix. It gives no direct measure of output quality or generation latency.",
+          },
+          {
+            heading: "What I’d validate next",
+            text: "Compare the original and decomposed models on the same held-out text for perplexity. Then measure prompt processing and token generation separately, with the same device, precision, and generation settings. That would show how much of the theoretical gain carries over to inference and what it costs in model quality.",
           },
         ],
       },
