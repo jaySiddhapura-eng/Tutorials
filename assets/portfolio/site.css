@@ -106,7 +106,7 @@ h2 { font-size: clamp(1.7rem, 3.2vw, 2.45rem); line-height: 1.08; letter-spacing
 .entry-disclosure summary { display: list-item; width: fit-content; }
 .entry-content { margin-top: 14px; padding-top: 4px; border-top: 1px solid var(--rule); }
 .entry-content h4 { margin: 12px 0 3px; }
-.entry-content p { max-width: 78ch; color: var(--muted); }
+.entry-content p { max-width: 86ch; color: var(--muted); }
 .entry-content p + h4 { margin-top: 17px; }
 .entry-figure { margin-block: 14px; }
 .entry-figure img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
@@ -180,3 +180,7 @@ summary { cursor: pointer; }
   width: min(100%, 680px);
   margin-inline: auto;
 }
+.entry-content p + p {
+  margin-top: 1em;
+}
+
