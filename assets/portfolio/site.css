@@ -176,3 +176,7 @@ summary { cursor: pointer; }
   .tutorial-row .topic { display: none; }
   .footer-inner { flex-wrap: wrap; }
 }
+.entry-figure img[src$="/low-rank-inference-explained.webp"] {
+  width: min(100%, 680px);
+  margin-inline: auto;
+}
