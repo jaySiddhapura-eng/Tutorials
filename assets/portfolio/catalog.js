@@ -10,32 +10,47 @@ const collections = [
     empty: "Articles will appear here as I publish them. In the meantime, you can browse my tutorial notes.",
     entries: [
       {
-        title: "Where validation belongs in a Spring API",
-        description: "A short guide to deciding which checks belong in the request, service, and database layers.",
-        tag: "Sample article · Spring",
+        title: "The Great Rewrite: Just Because We Can",
+        description: "AI makes code translation cheaper. What still matters is knowing why the old system works and proving the rewrite still does.",
+        tag: "Software architecture · Rust",
         date: "2026-12-29",
+        readLabel: "Read article",
         body: [
           {
-            heading: "Start at the request boundary",
-            text: "For a registration endpoint, check that the email is present and well formed on the request object. In a Spring MVC controller, validating the request with @Valid lets invalid input fail before the service tries to create an account.",
+            text: "Every few years our industry finds a new religion. I've seen enough of them to be suspicious: objects everywhere, then microservices everywhere, then JavaScript everywhere. Now, apparently, everything must be rewritten in Rust.",
           },
           {
-            heading: "Keep business rules in the service",
-            text: "The service decides whether a registration is allowed. It can check for an existing account and return a clear error. A unique constraint on the database column still matters because two requests could pass the service check at the same time.",
-            image: {
-              src: "assets/portfolio/validation-layers.png",
-              alt: "The request validates email format, the service checks registration rules, and the database prevents duplicate inserts.",
-              caption: "Validation across the request, service, and database layers.",
-            },
+            text: "To be fair, this wave has substance. Ruff and uv made Python developers wonder why they had ever waited so long for their tools. Ubuntu has started replacing decades-old core utilities with Rust versions. Bun, itself a young project, moved from Zig to Rust with heavy help from AI.",
           },
           {
-            heading: "Practice with three cases",
-            text: "Send a malformed email, an email that already exists, and a valid new email. Check that each response is distinct and that only the valid request creates a record.",
-            image: {
-              src: "assets/portfolio/validation-demo.gif",
-              alt: "Three example registration responses. A malformed email returns 400, an existing email returns 409, and a new valid email returns 201.",
-              caption: "An animated example of the three registration responses.",
-            },
+            text: "That last one should make every architect sit up. Rewrites used to be where roadmaps went to die. You promised six months, took two years, and rediscovered every bug the old system had quietly fixed. AI changes that arithmetic. Translating code is becoming cheap.",
+          },
+          {
+            text: "Understanding it is not.",
+          },
+          {
+            text: "That ugly condition on line 400? It might be the only thing standing between you and a billing error for one customer in one time zone. A rewrite can carry it across faithfully, drop it silently, or \"improve\" it into an outage. Rust's compiler will catch whole families of memory and concurrency mistakes. It will not tell you that your refund logic is wrong.",
+          },
+          {
+            text: "So before approving a rewrite, I ask three questions.",
+          },
+          {
+            heading: "What hurts today?",
+            text: "If the answer is memory crashes, unpredictable latency or a runaway infrastructure bill, Rust deserves a serious look. If your service spends its life waiting on a slow database, you will simply wait in a safer language.",
+          },
+          {
+            heading: "How will we know it works?",
+            text: "Without strong tests and a way to run old and new side by side, you don't have a migration plan. You have a hope.",
+          },
+          {
+            heading: "Who owns it at 3 a.m.?",
+            text: "Code that AI wrote and nobody on the team understands is legacy code from its first day.",
+          },
+          {
+            text: "Where does this leave us? I suspect rewrites will become routine, and languages will feel less like lifelong marriages and more like infrastructure choices. The scarce skill won't be typing Rust. It will be knowing what the system must do, proving that it still does it, and having the courage to say, \"This one is fine. Leave it alone.\"",
+          },
+          {
+            text: "Rewrite the parts that hurt. Respect the parts that work.",
           },
         ],
       },
